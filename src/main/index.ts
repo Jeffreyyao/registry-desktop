@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, nativeImage, safeStorage, screen, session, shell } from 'electron'
+import { app, BrowserWindow, ipcMain, Menu, nativeImage, safeStorage, screen, session, shell } from 'electron'
 import fs from 'node:fs'
 import path from 'node:path'
 import {
@@ -29,6 +29,9 @@ import {
   demoListTags,
   demoTestConnection,
 } from './demo-registry'
+
+// Set application name as early as possible before app.whenReady()
+app.setName('Registry Desktop')
 
 let mainWindow: BrowserWindow | null = null
 let store: RegistryStore
@@ -332,8 +335,78 @@ function createWindow(appIcon?: Electron.NativeImage): void {
   })
 }
 
+function createApplicationMenu(): void {
+  const isMac = process.platform === 'darwin'
+  const template: Electron.MenuItemConstructorOptions[] = [
+    ...(isMac
+      ? [
+          {
+            label: 'Registry Desktop',
+            submenu: [
+              { role: 'about' as const, label: 'About Registry Desktop' },
+              { type: 'separator' as const },
+              { role: 'services' as const },
+              { type: 'separator' as const },
+              { role: 'hide' as const, label: 'Hide Registry Desktop' },
+              { role: 'hideOthers' as const },
+              { role: 'unhide' as const },
+              { type: 'separator' as const },
+              { role: 'quit' as const, label: 'Quit Registry Desktop' },
+            ],
+          },
+        ]
+      : []),
+    {
+      label: 'File',
+      submenu: [isMac ? { role: 'close' as const } : { role: 'quit' as const }],
+    },
+    {
+      label: 'Edit',
+      submenu: [
+        { role: 'undo' as const },
+        { role: 'redo' as const },
+        { type: 'separator' as const },
+        { role: 'cut' as const },
+        { role: 'copy' as const },
+        { role: 'paste' as const },
+        { role: 'selectAll' as const },
+      ],
+    },
+    {
+      label: 'View',
+      submenu: [
+        { role: 'reload' as const },
+        { role: 'forceReload' as const },
+        { role: 'toggleDevTools' as const },
+        { type: 'separator' as const },
+        { role: 'resetZoom' as const },
+        { role: 'zoomIn' as const },
+        { role: 'zoomOut' as const },
+        { type: 'separator' as const },
+        { role: 'togglefullscreen' as const },
+      ],
+    },
+    {
+      label: 'Window',
+      submenu: [
+        { role: 'minimize' as const },
+        { role: 'zoom' as const },
+        ...(isMac ? [{ role: 'front' as const }] : []),
+      ],
+    },
+  ]
+
+  Menu.setApplicationMenu(Menu.buildFromTemplate(template))
+}
+
 app.whenReady().then(() => {
   app.setName('Registry Desktop')
+  if (process.platform === 'darwin') {
+    app.setAboutPanelOptions({
+      applicationName: 'Registry Desktop',
+      applicationVersion: app.getVersion(),
+    })
+  }
   const appIcon = loadAppIcon()
   if (process.platform === 'darwin' && appIcon && app.dock) {
     app.dock.setIcon(appIcon)
@@ -347,6 +420,7 @@ app.whenReady().then(() => {
   store = new RegistryStore(userDataDir, createElectronCipher(), { preferLocalAes })
   windowBoundsStore = new WindowBoundsStore(userDataDir)
   registerIpcHandlers()
+  createApplicationMenu()
   createWindow(appIcon)
 
   app.on('activate', () => {

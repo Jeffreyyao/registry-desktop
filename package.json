@@ -1,5 +1,6 @@
 {
   "name": "registry-desktop",
+  "productName": "Registry Desktop",
   "version": "1.0.0",
   "description": "GitHub Desktop-styled Docker & OCI Registry manager built with Electron",
   "main": "dist-electron/main/index.js",
@@ -10,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "preview": "vite preview",
-    "start": "npm run build && electron ."
+    "start": "npm run build && electron .",
+    "postinstall": "node scripts/patch-mac-dev-app.cjs"
   },
   "keywords": [
     "docker",
