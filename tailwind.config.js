@@ -1,0 +1,58 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./index.html', './src/renderer/**/*.{ts,tsx}'],
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: [
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          '"Noto Sans"',
+          'Helvetica',
+          'Arial',
+          'sans-serif',
+        ],
+        mono: [
+          'ui-monospace',
+          'SFMono-Regular',
+          '"SF Mono"',
+          'Menlo',
+          'Consolas',
+          '"Liberation Mono"',
+          'monospace',
+        ],
+      },
+      colors: {
+        gh: {
+          toolbar: 'var(--gh-toolbar-bg)',
+          'toolbar-hover': 'var(--gh-toolbar-hover)',
+          'toolbar-active': 'var(--gh-toolbar-active)',
+          'toolbar-border': 'var(--gh-toolbar-border)',
+          bg: 'var(--gh-bg)',
+          'bg-subtle': 'var(--gh-bg-subtle)',
+          'bg-inset': 'var(--gh-bg-inset)',
+          'bg-hover': 'var(--gh-bg-hover)',
+          'bg-selected': 'var(--gh-bg-selected)',
+          border: 'var(--gh-border)',
+          'border-muted': 'var(--gh-border-muted)',
+          fg: 'var(--gh-fg)',
+          'fg-muted': 'var(--gh-fg-muted)',
+          'fg-subtle': 'var(--gh-fg-subtle)',
+          accent: 'var(--gh-accent)',
+          'accent-hover': 'var(--gh-accent-hover)',
+          'accent-subtle': 'var(--gh-accent-subtle)',
+          danger: 'var(--gh-danger)',
+          'danger-hover': 'var(--gh-danger-hover)',
+          'danger-subtle': 'var(--gh-danger-subtle)',
+          success: 'var(--gh-success)',
+          'success-subtle': 'var(--gh-success-subtle)',
+          attention: 'var(--gh-attention)',
+          'attention-subtle': 'var(--gh-attention-subtle)',
+        },
+      },
+    },
+  },
+  plugins: [],
+}
